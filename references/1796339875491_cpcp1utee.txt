@@ -1,0 +1,423 @@
+East West University
+Component Diagram
+Semester: FALL – 2026
+Course Title: Information System Analysis    Course Code: CSE-347
+Project Title: Campus Sync: A Collaborative Academic Platform for University
+Students
+Group Members:
+Student Name
+Student ID
+1. AnNoor Muqtasid Priyom
+2024-3-60-150
+2. Md. Arifur Rahman Razu
+2024-3-60-503
+3. Sadap Salim Raiyan
+2023-3-60-049
+4. Musfekur Rahman
+2024-1-60-131
+Submitted to —
+Md Sabbir Hossain
+Lecturer
+Department of Computer Science & Engineering
+East West University
+Date: 02-12-2026
+
+C A MPU S SYN C / U ML C OMPON EN T MOD EL
+Diagram guide
+Six connected views of the same system. Repeated names identify the same logical component, not additional instances.
+Contents
+V1
+Account & collaboration
+3
+V2
+Notes, PDFs & reviews
+4
+V3
+Payment verification
+5
+V4
+Administration & provider finance
+6
+V5
+Notifications & external delivery
+7
+V6
+Databases & synchronization
+8
+Interface names describe contracts derived from
+the supplied functions. Component grouping is a
+modeling choice, not an additional project
+requirement or a deployment specification.
+Concise notation key
+«component»
+Component
+Rectangle + component icon
+A logical module; shaded grey = external service.
+Provider
+Provided interface
+Provided interface
+Consumer
+Required interface
+Required interface
+○ supplies a contract
+◡ needs a contract
+Consumer
+Provider
+IExample
+IExample
+Assembly: matched
+ball-and-socket; no arrow.
+Shared stems bind several clients to the same provided interface (Views 1 and 5).
+«use» IExample
+«use» IExample
+Dependency: requiring client → supplying component / interface.
+«flow»
+«flow»
+Information flow: record source → destination (View 6 only).
+Modeling basis. Usage Scenario (11-11-2026), §§1–11; Class Diagram & Data Flow Diagram (25-11-2026), Views 1–3 and DFD Levels 0–1; Project Proposal (30-09-
+2026), objectives and review concepts. The detailed Usage Scenario and later DFD govern conflicts: two MySQL databases; bKash main payment and manual
+TrxID backup, not the proposal’s Supabase / SSLCommerz alternatives. UML symbols follow the supplied class-slide examples.
+Campus Sync · Component Diagram
+Contents · notation · source basis
+02 / 08
+
+C A MPU S SYN C / VIEW 0 1 OF 0 6
+Account & collaboration
+University access, profile-based matching, accepted requests and book queues.
+«component»
+Student Web Portal
+Students also act as note providers, buyers, requesters and book owners.
+«component»
+Account & Profile
+University verification; login;
+recovery; profile and skills
+«component»
+Study Partners
+Post, respond, accept/reject;
+close a matched request
+«component»
+Capstone Connections
+Search skills and interests;
+send / decide connections
+«component»
+Book Lending & Queue
+List, request, lend, return;
+notify the next queued user
+IAccount
+IAccount
+IStudy
+IStudy
+ICapstone
+ICapstone
+ILending
+ILending
+IProfile
+IProfile
+Shared profile lookup: identity, skills and permitted contact details
+CONTACT-DISCLOSURE CONSTRAINT
+Mobile number and email stay hidden from other students.
+Reveal both parties’ contact details only after the relevant request is accepted.
+All student services require login.
+Request / queue alerts connect to
+Notifications in View 5.
+Privacy: the shared IProfile contract supplies contact data only for an accepted study,
+capstone or lending request.
+Connected views: email and notifications → V5; all master writes and user copies →
+V6.
+Campus Sync · Component Diagram
+Usage Scenario §§1, 3, 8–10
+03 / 08
+
+C A MPU S SYN C / VIEW 0 2 OF 0 6
+Notes, PDFs & reviews
+Image-based notes, protected downloads, verified-buyer reviews and external media.
+«component»
+Student Web Portal
+Browse / upload notes, download permitted PDFs and submit eligible reviews.
+«component»
+Notes
+Images; search, preview, suggestions;
+free / paid access and price limits
+«component»
+PDF Generation
+Combine note images into one PDF;
+Processing → Ready; regenerate
+«component»
+Reviews & Ranking
+Verified buyers; one review / sale;
+ratings and weighted contributors
+«component»
+Purchases & Payments
+Verified access • continues in View 3
+«component»
+Image Hosting
+External storage of note images
+«component»
+Notifications
+Review / PDF alerts • View 5
+INotes
+INotes
+IReviews
+IReviews
+IGeneratePDF
+IGeneratePDF
+IPurchaseAccess
+IPurchaseAccess
+IImages
+IImages
+upload / retrieve
+INotify
+INotify
+«use»
+«use»
+INotify
+INotify
+Access is checked by Notes before a full-image or PDF download.
+Access: free notes are immediate. Paid images / PDFs stay locked until verified
+payment; the PDF becomes Ready within 10–20 minutes.
+Trust: no self-reviews; one editable review per purchase. Buyers retain purchased
+access if the provider removes the note.
+Campus Sync · Component Diagram
+Usage Scenario §§2, 6–9; Class Diagram View 1
+04 / 08
+
+C A MPU S SYN C / VIEW 0 3 OF 0 6
+Payment verification
+Main bKash checkout and administrator-verified backup TrxID are alternatives, not cumulative steps.
+«component»
+Student Web Portal
+Choose one payment method;
+purchase history and status
+«component»
+Administration & Moderation
+Administrator verifies backup TrxID
+«component»
+bKash Payment Gateway
+External secure checkout / verify
+«component»
+Notes
+Prepare paid-note PDF after approval;
+enforce buyer-only access (View 2)
+«component»
+Purchases & Payments
+Server price; pending / verified status;
+unique transaction ID; credit once
+«component»
+Earnings Ledger
+Record provider share / platform fee;
+sale, balance and reversal records
+«component»
+Reviews & Ranking
+Verify purchase eligibility • View 2
+IPurchases
+IPurchases
+IBackupDecision
+IBackupDecision
+IPrepareNote
+IPrepareNote
+IRecordSale
+IRecordSale
+IPurchaseProof
+IPurchaseProof
+«use» IBkashPayment
+«use» IBkashPayment
+TWO ALTERNATIVE METHODS
+Main: confirm status, ID and amount
+with bKash before marking paid.
+Backup: administrator matches TrxID,
+sender number and amount to the
+platform’s bKash account statement.
+PAYMENT SAFETY
+Unverified, rejected, failed or
+cancelled payment: keep locked;
+do not credit earnings.
+PIN / OTP are entered only on
+bKash, never in Campus Sync.
+Release gate: only verified payment can trigger paid-note preparation and one-time
+ledger credit. Each backup TrxID is usable once.
+Confirmation: buyer SMS + in-app message; provider sale alert through Notifications
+(V5). Campus Sync stores no bKash PIN or OTP.
+Campus Sync · Component Diagram
+Usage Scenario §§4–7; Class Diagram Views 1, 3
+05 / 08
+
+C A MPU S SYN C / VIEW 0 4 OF 0 6
+Administration & provider finance
+Role-controlled moderation, settings, refunds, provider balances and withdrawal handling.
+«component»
+Admin / Moderator Portal
+Role-restricted administrative actions
+«component»
+Student Web Portal
+Balance / refund / withdrawal
+«component»
+PDF Generation
+Administrator release / regenerate
+«component»
+Administration & Moderation
+Accounts, notes, reviews and audit;
+settings, ledger reports and trends
+«component»
+Refunds & Withdrawals
+Review requests; track payout status;
+apply approved refunds / reversals
+«component»
+Earnings Ledger
+Provider balance; 80% / 20% split;
+share, fee and reversal entries
+«component»
+Account & Profile
+Suspend / reactivate; recovery help
+«component»
+Purchases & Payments
+Purchase / payment records • View 3
+«use»
+«use»
+IPdfRecovery
+IPdfRecovery
+IAdministration
+IAdministration
+IFinance
+IFinance
+IFinanceReview
+IFinanceReview
+ISettings
+ISettings
+ILedger
+ILedger
+IAccountAdmin
+IAccountAdmin
+IPurchaseRecord
+IPurchaseRecord
+MANUAL DISBURSEMENT
+Administrator sends refund /
+withdrawal money through bKash,
+then records the result.
+No automatic payout integration
+is assumed.
+Refunds: within 24 h of purchase for a PDF delayed over 20 min or a misdescribed
+note. Approval reverses the provider share; payout within 1 working day.
+Withdrawals: administrator-set minimum; requested → approved → paid. Moderation
+removes reported notes / reviews and preserves an audit trail.
+Campus Sync · Component Diagram
+Usage Scenario §§4.3–4.4, 7, 10–11
+06 / 08
+
+C A MPU S SYN C / VIEW 0 5 OF 0 6
+Notifications & external delivery
+Shared notification interface, in-app polling, university email and payment-confirmation SMS.
+«component»
+Study Partners
+Requests / decisions
+«component»
+Capstone Connections
+Connections / decisions
+«component»
+Book Lending & Queue
+Lending / next-in-queue
+«component»
+Reviews & Ranking
+Review flags
+«component»
+PDF Generation
+PDF ready
+«component»
+Purchases & Payments
+Paid / rejected / backup pending
+«component»
+Refunds & Withdrawals
+Withdrawal approved / paid
+«component»
+Administration & Moderation
+Content removal / case updates
+These eight clients require the shared INotify interface.
+«component»
+Notifications
+In-app records; periodic polling;
+payment SMS; optional email alerts
+INotify
+INotify
+«component»
+Account & Profile
+Verification / recovery messages
+«component»
+Email Service
+External email delivery
+«component»
+SMS Service
+External confirmation delivery
+«component»
+Student Web Portal
+IEmail
+IEmail
+IEmail
+IEmail
+ISms
+ISms
+INotificationFeed
+INotificationFeed
+Payment SMS: note title, amount, transaction ID and 10–20 minute PDF estimate; the
+same message appears in the notification bell.
+Channels: email verification / recovery is required for the account flows; other email
+alerts are optional. No printed receipt is required.
+Campus Sync · Component Diagram
+Usage Scenario §§1, 5, 6, 8
+07 / 08
+
+C A MPU S SYN C / VIEW 0 6 OF 0 6
+Databases & synchronization
+All business writes target the master; a separate MySQL copy serves each user’s own records.
+«component»
+Campus Sync Application
+Account & Profile • Notes • PDF Generation • Study Partners • Capstone Connections • Book Lending & Queue
+Purchases & Payments • Reviews & Ranking • Earnings Ledger • Refunds & Withdrawals
+Administration & Moderation • Notifications | Logical component group detailed in Views 1–5
+«component»
+Admin Database
+MySQL · MASTER / source of truth
+Accounts, notes and image URLs;
+collaboration, queues, payments, ledger;
+refunds and withdrawals;
+reviews, alerts, audit and settings
+«component»
+One-way Sync
+Read committed changes;
+copy user records at once;
+retry failed copies;
+rebuild mismatches
+«component»
+User Database
+MySQL · USER-FACING COPY
+Each user’s own profile, notes,
+purchases and reviews;
+earnings, withdrawals, requests
+and notifications
+IPrimaryStore
+IPrimaryStore
+Authoritative reads +
+every create / update
+IReplicaRead
+IReplicaRead
+Read own synchronized
+records only
+IChanges
+IChanges
+IReplicaWrite
+IReplicaWrite
+«flow»
+«flow»
+«flow»
+«flow»
+ONE-WAY DATA OWNERSHIP
+Commit each change to the Admin Database first, in one transaction.
+Synchronize Admin → User only. Never copy User → Admin; the master wins.
+EXTERNAL IMAGE STORAGE
+Note images stay in Image Hosting (View 2).
+MySQL contains image URLs, not image files.
+Assembly direction: One-way Sync requires IChanges from the master and
+IReplicaWrite from the copy. Application services cannot write directly to the copy.
+Flow direction: «flow» arrows denote copied records, not service dependencies. There
+is no User Database → Admin Database synchronization.
+Campus Sync · Component Diagram
+Usage Scenario §9; DFD Level 1; modeling basis
+08 / 08

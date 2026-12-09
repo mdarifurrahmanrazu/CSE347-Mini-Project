@@ -1,0 +1,604 @@
+East West University
+Usage Scenario
+Semester: FALL – 2026
+Course Title: Information System Analysis    Course Code: CSE-347
+Project Title: Campus Sync: A Collaborative Academic Platform for University
+Students
+Group Members:
+Student Name
+Student ID
+1. AnNoor Muqtasid Priyom
+2024-3-60-150
+2. Md. Arifur Rahman Razu
+2024-3-60-503
+3. Sadap Salim Raiyan
+2023-3-60-049
+4. Musfekur Rahman
+2024-1-60-131
+Submitted to —
+Md Sabbir Hossain
+Lecturer
+Department of Computer Science & Engineering
+East West University
+Date: 11-11-2026
+
+Campus Sync – Usage Scenario  |  Page 1
+Usage Scenario:
+Campus Sync: A Collaborative Academic Platform
+for University Students
+Campus Sync is an automated, web-based system where academic collaboration among
+university students will be managed in one place. It is intended to ease both the Management
+(administrator) and the Students (Users) to share class notes, find study partners and capstone
+teammates, lend and borrow books, and buy and sell notes with each other more conveniently,
+instead of using scattered chat groups and social media posts.
+1) Account Management:
+1.1) Create Account:
+User Perspective: A user must create an account to enter into the system. Only a valid
+university email address is allowed for sign-up. Student accounts use the university-issued
+address that contains the Student ID (for example, 2024-3-60-150@std.ewubd.edu). Personal
+email addresses such as Gmail or Yahoo are rejected. He/she needs to provide the following
+information to create an account-
+•
+Full name
+•
+University email address
+•
+Student ID
+•
+Mobile number (the bKash number that will receive payment confirmation messages)
+•
+Department name
+•
+Semester / batch
+•
+Password
+After providing the information, the system will check that the email belongs to the university
+domain and that the Student ID matches the one in the email address. It will then send a 6-digit
+verification code to the university email. By inputting this code within 5 minutes, the account will
+be created and activated.
+Admin Perspective: An account for the administrator will be given to the platform
+management with a predefined username and password. There is no sign-up for the
+administrator. Moderator accounts are created by the administrator.
+1.2) Verification:
+System will verify the user's university email before the account becomes active. The
+verification code is valid for 5 minutes and can be requested again after 60 seconds. After 5
+wrong attempts, verification is locked for 15 minutes. An account that is not verified cannot log
+in, and unverified sign-ups are removed automatically after 24 hours.
+
+Campus Sync – Usage Scenario  |  Page 2
+1.3) Update Account:
+User can update his/her profile. He/she can change his/her following information-
+•
+Mobile number (a new number must be confirmed with a code sent to the university
+email)
+•
+Department name
+•
+Semester / batch
+•
+Skills and project interests (used for capstone teammate matching)
+•
+Password (the current password is required)
+The university email and the Student ID cannot be changed because they identify the student.
+If a user updates his/her info, the change is saved in the admin database first (the admin
+database is the single source of truth) and the same change is then copied into the user
+database automatically (see section 9).
+1.4) Password Recovery:
+A user can recover his/her password if forgotten, by using his/her university email. User can
+click on the “Forgot Password” button and enter the university email. A recovery link and a
+6-digit code will be sent to that email. They are valid for 15 minutes and can be used only once.
+User will then input a new password and his/her password will be updated in the database
+(stored in hashed form only). A notification email is sent after every password change.
+If the university email is no longer accessible: the user can contact the administrator with
+his/her Student ID. The administrator verifies the identity and issues a temporary password,
+which the user must change at the next log in.
+1.5) Log in:
+A user can log into the system by using his/her registered university email and password. After
+5 wrong attempts, log in is locked for 15 minutes. An administrator can login with the predefined
+username and password given by the system authorities.
+2) Notes Management:
+2.1) Upload a Note:
+To upload, user must be logged in to the system. A user who uploads notes is called a Note
+Provider. He/she provides the following information-
+•
+Multiple images of the class notes
+•
+Course code and topic
+•
+Semester and department
+•
+Free or paid (if paid, a price within the minimum and maximum limits set by the
+administrator; the default example is about BDT 100)
+Before the note is published, the system will show the exact revenue split. For example, from a
+BDT 100 note, BDT 80 (80%) goes to the provider and BDT 20 (20%) is kept as the platform
+fee. The provider must also confirm that he/she has the right to share the material. Each note
+has a note id. The provider can edit or remove his/her own notes; buyers who have already
+
+Campus Sync – Usage Scenario  |  Page 3
+purchased a note keep their access.
+2.2) Browse, Search and Filter:
+All shared notes are kept in one centralized library. Any logged-in user can browse, search and
+filter notes by course code, topic, department, semester, free/paid and rating, and can sort
+notes by rating. Search results will be shown within 2 seconds under normal load. Each note
+card shows the title, course code, price (or free), average rating with review count, and the
+provider. The note detail page shows a limited preview, the description and the reviews.
+2.3) Free and Paid Notes:
+Free note: the user can view all images and download them as one PDF immediately. The
+system combines all images of the note into a single, well-formatted PDF that can be
+downloaded and printed with one click.
+Paid note: the full images and the PDF stay locked until the payment is confirmed (described
+in sections 4 and 6). The provider sees only a sales summary on the seller dashboard, not the
+personal details of the buyers.
+3) Study Partners, Capstone Teams and Book Lending:
+For all activities in this section, the user must log in. Personal contact details (mobile number
+and email) stay hidden from other users. They are revealed to the other party only after a
+request has been accepted.
+3.1) Study Partner Requests:
+A user can post a study request with the course, topic, semester and department. Each request
+has a request id. Other users can respond to the request. The person who posted the request
+can accept or reject each response. Every response has a status (pending, accepted or
+rejected). After acceptance, both users can see each other's contact details. The poster can
+close the request when a partner has been found.
+3.2) Capstone / Project Teammates:
+A user can add his/her skills and project interests to the profile and can search for potential
+teammates by department, skills and project interest. He/she can send a connection request to
+a student. The receiver can accept or reject it. After acceptance, contact details are revealed to
+both students so that the team can be formed early, instead of last-minute grouping.
+3.3) Book Lending:
+A user can list textbooks he/she is willing to lend (title, author, course code, condition) and can
+search for and request books he/she needs. The owner can accept or reject each lending
+request, and contact details are revealed only after a lending request is accepted. Each listing
+and request has a status (available, requested, lent, returned). The owner marks the book as
+lent when it is handed over and as returned when it comes back. If a requested book is already
+lent, the user will be assigned into the waiting queue (see section 10).
+
+Campus Sync – Usage Scenario  |  Page 4
+4) Payment:
+Payment is needed only for paid notes. The price and the 80/20 split are always calculated on
+the server from the price saved in the database; a price sent from the browser is never trusted.
+The platform never asks for, receives or stores any bKash PIN or OTP. It keeps only the
+transaction id, amount and status.
+When the buyer clicks “Buy Note”, he/she first selects a payment method: bKash (the main
+method) or, if the bKash payment page cannot be used, the backup method of sending money
+on bKash and submitting the bKash transaction number (TrxID). The two methods are
+alternatives, so the buyer uses only one of them for a purchase. In both cases the payment is
+verified before the note is unlocked: the main payment is verified with bKash by the system,
+and the backup payment is verified by the administrator. After successful verification, the
+confirmation message is sent and the PDF is made available.
+4.1) Main Payment – bKash:
+External sub-system “bKash Payment Gateway” will be integrated for online payment. The
+buyer pays on bKash's own secure page, as follows-
+1.
+The buyer opens a paid note and clicks “Buy Note”. The price is shown clearly before
+anything is charged.
+2.
+The system creates a pending purchase with a unique transaction id and sends the
+buyer to the bKash payment page.
+3.
+The buyer enters his/her bKash number and completes the payment with the bKash
+verification code and PIN on bKash's page.
+4.
+bKash returns the buyer to the system. The system then asks bKash to confirm the
+payment and checks that the status, transaction id and amount match its own record.
+5.
+If everything matches, the purchase is marked paid, the 80% share is credited to the
+provider's balance and the 20% platform fee is recorded. The buyer receives a
+confirmation message (section 5).
+A unique transaction id makes sure that the same payment, or a repeated callback from bKash,
+is never credited twice.
+4.2) Backup Payment – bKash Transaction Number:
+If the bKash payment page cannot be used (for example, the gateway is down), the buyer can
+choose the backup option. The system shows the platform's bKash number and the exact
+amount. The buyer sends the money from his/her bKash app and then enters the following
+information in the system-
+•
+bKash Transaction ID (TrxID) received from bKash
+•
+The bKash number used for sending the money
+The purchase then stays in “Pending Verification” status and the administrator is notified. The
+administrator matches the TrxID, sender number and amount with the platform's bKash
+account statement. A TrxID can be used only once. If it matches, the administrator approves it
+and the purchase is treated exactly like a successful bKash payment. If it does not match, the
+administrator rejects it, the note stays locked and the buyer is notified with the reason. The
+
+Campus Sync – Usage Scenario  |  Page 5
+target is to complete this verification within the same 10 to 20 minute window described in
+section 6.
+4.3) Failed, Cancelled Payments and Refunds:
+If a payment fails or is cancelled, the note remains locked and no earnings are credited. The
+buyer can try again. A pending bKash payment that is not completed within 15 minutes expires
+automatically. A buyer can request a refund within 24 hours of the purchase if the PDF is not
+available within 20 minutes, or the note is not what was described. The administrator reviews
+each refund request, and an approved refund is sent back to the buyer's bKash number within
+1 working day. The provider's credited share for that sale is reversed.
+4.4) Provider Earnings and Withdrawal:
+Each successful sale adds the provider's 80% share to a balance shown on the seller
+dashboard. When the balance reaches the minimum amount set by the administrator, the
+provider can request a withdrawal to his/her own bKash number. Every request has a status
+(requested, approved, paid). The administrator reviews the request, sends the money through
+bKash and marks it paid.
+5) Payment Confirmation Message:
+No memo or printed receipt is needed. After every confirmed payment (bKash payment or
+approved backup transaction), a confirmation message will be sent to the buyer's registered
+mobile number. The message includes-
+•
+Note title
+•
+Amount paid
+•
+Transaction ID
+•
+A line saying that the PDF will be available within 10 to 20 minutes
+The same message is shown in the notification bell. bKash also sends its own standard
+transaction message to the buyer. The purchase record (note, amount, transaction id and
+status) is kept in the user's purchase history, so the user can look it up at any time. The note
+provider receives an in-app notification for every sale.
+6) PDF Availability and Download:
+User perspective: After the payment is confirmed, the purchase appears in “My Purchases”
+with the status “Processing” and the estimated time. The full images and the combined PDF of
+the paid note will be available for download within 10 to 20 minutes after the payment. Until
+then, the download button stays disabled. When the PDF is ready, the status changes to
+“Ready” and the user is notified in the notification bell (with an optional email alert). The user
+can download and print the PDF, and can download it again later from “My Purchases”. Only
+the buyer, while logged in, can open the download.
+If the PDF is not available after 20 minutes, the user can use “Report a problem”, which is sent
+to the administrator and also allows a refund request (section 4.3).
+
+Campus Sync – Usage Scenario  |  Page 6
+Admin perspective: The system combines all images of the note into one well-formatted PDF
+automatically. Administrator can see the list of purchases that are still processing. For the
+backup option, the PDF process starts after the administrator approves the TrxID. The
+administrator can also release or regenerate a PDF manually if something goes wrong.
+7) Reviews, Ratings and Ranking:
+Who can review: Only verified buyers can rate a note and its provider. Providers cannot
+review their own notes. A buyer gives a 1 to 5 star rating with an optional comment, collected
+with one click after the purchase. There is one review per purchase, and the buyer can edit it
+later.
+Where it appears: The average rating with the number of reviews is displayed on the note
+card, the note detail page and the provider's profile. Notes can be sorted by rating.
+Ranking: Providers are ranked on a “Top Contributors” list using a weighted score, because a
+plain average would let a provider with one 5-star review outrank a provider with many reviews
+averaging 4.8.
+Score = ( v ÷ (v + m) ) × R + ( m ÷ (v + m) ) × C
+•
+R is the provider's average star rating and v is the number of reviews received.
+•
+m is the minimum number of reviews needed for full weight (for example, 5) and C is
+the average rating of all providers.
+Moderation: Students can flag a review. Moderators check flagged reviews and remove
+abusive or fake ones.
+8) Notifications:
+An in-app notification bell shows updates near real time through periodic polling. Optional email
+alerts are also available. Users are notified when-
+•
+They receive a new study, teammate or lending request, and when a request they
+sent is accepted or rejected
+•
+A book they were waiting for becomes available
+•
+A payment is successful, a purchase is rejected, or the PDF of a purchased note is
+ready
+•
+Their note is sold, or a withdrawal request is approved or paid
+•
+A review of theirs is flagged or removed, or content of theirs is removed by a
+moderator
+9) Database:
+The system uses MySQL. Two databases are present, the Admin Database and the User
+Database. Note images are kept on the image hosting service and only their links are stored in
+MySQL. No PIN, OTP or card detail is ever stored.
+
+Campus Sync – Usage Scenario  |  Page 7
+Source of truth: The Admin Database is the single source of truth for all data. The User
+Database is a user-facing copy of each user's own records. Every create or update is saved in
+the admin database first, in one transaction, and the changed records are then copied into the
+user database immediately. If a copy fails, it is retried automatically. If the two databases ever
+differ, the admin database wins and the user database record is rebuilt from it. Data is never
+copied from the user database back to the admin database.
+Admin Database: Account info of all users and moderators, and the administrator account, will
+be stored in the admin database. It also stores-
+•
+All notes records (course code, topic, price, status), reports and the audit trail of
+removed content
+•
+Every purchase and payment (bKash payment id, transaction id, amount, status),
+backup TrxID requests and refund requests
+•
+The revenue ledger: provider earnings (80%), platform fees (20%) and withdrawal
+requests with their status
+•
+Study requests, capstone connection requests, book listings, lending requests and
+waiting queues
+•
+System settings: revenue split, minimum and maximum note price, minimum
+withdrawal amount, backup bKash number and code expiry times
+Every transaction detail is added into the admin database after the payment is confirmed or
+approved, and the administrator will be able to see the sum of transactions that happened in a
+day.
+User Database: Every user's own data is kept in the user database as a copy of the records in
+the admin database: the profile, own notes, purchase history with the payment confirmation
+records, reviews written, earnings balance and withdrawal history, own requests with their
+status, and notifications. When a user updates his/her info, the change goes to the admin
+database first and is then copied into the user database. Each user can create and change only
+his/her own records and view only his/her own purchases and earnings.
+10) Additional Features:
+•
+If a user views certain courses frequently, the notes of those courses will be
+prompted on the user's homepage.
+•
+Relevant notes and study partners according to the user's department, semester and
+courses will be suggested.
+•
+After analyzing the sales of previous months, the system will show the best-selling
+notes, most active courses, and total sales and platform fee in the administrator's
+homepage.
+•
+If a requested book is already lent, the user will be assigned into a booking queue.
+When the book is returned, the queued user next in line will be notified.
+
+Campus Sync – Usage Scenario  |  Page 8
+11) Administrative Management:
+11.1) User and Account Management:
+Administrator and moderators can view user accounts, suspend or reactivate them, and help a
+user recover his/her password when the university email is not accessible.
+11.2) Content Moderation:
+Moderators review reported notes and flagged reviews. Abusive, fake or copyrighted content is
+removed, the uploader is notified, and every removal is saved in the audit trail.
+11.3) Payment Verification and Refunds:
+Administrator checks backup bKash TrxID requests, monitors bKash payments, handles refund
+requests and can release or regenerate a note PDF. After each verified payment, the
+transaction is added into the admin database.
+11.4) Withdrawal Management:
+Administrator approves or rejects provider withdrawal requests and marks them paid after
+sending the money through bKash. The status (requested, approved, paid) is visible to the
+provider.
+11.5) System Settings:
+Administrator controls the content rules, the revenue split (80/20), the minimum and maximum
+note price, the minimum withdrawal amount and the backup bKash number. These are stored
+as settings, so they can be changed without changing the code.
+11.6) Ledger and Records:
+The system keeps a complete ledger of purchases, payments, provider earnings, platform fees
+and withdrawals. Structured, searchable records of book listings, lending requests and their
+statuses are also kept so that the administrator can review lending activity.
+
+Use Case Diagram
+Campus Sync System
+Student
+Note Provider
+Email Service
+Administrator
+bKash
+SMS Service
+Log In
+Register with
+University Email
+Update Account
+Browse & Search Notes
+Download Note as PDF
+Post Study /
+Capstone Request
+Manage Book Lending
+View Notifications
+Rate & Review Note
+Request Refund
+Buy Paid Note
+Upload Note
+View Earnings
+& Withdraw
+Recover Password
+Verify Email Code
+Select Payment
+Method
+Unlock Note PDF
+(10-20 Minutes)
+Send Confirmation
+Message (SMS)
+Submit bKash TrxID
+(Backup)
+Pay with bKash
+(Main)
+Moderate Content
+& Users
+Configure
+System Settings
+Approve
+Withdrawals
+View Ledger
+& Reports
+Process
+Refund Request
+Verify Backup
+TrxID
+Verify Main
+Payment
+«extend»
+«include»
+«include»
+«extend»
+«extend»
+«include»
+«include»
+«include»
+«include»
+Campus Sync – Usage Scenario  |  Page 9
+
+Campus Sync – Usage Scenario  |  Page 10
+Use Case Diagram Explanation:
+The use case diagram shows what the Campus Sync system does and who uses each
+function. The large rectangle is the system boundary (Campus Sync System). Everything
+inside it is a function of the system, drawn as an ellipse (use case). Everything outside it is a
+person or an external service that takes part, drawn as a stick figure (actor). The diagram
+follows the Usage Scenario, so every ellipse matches a section of that document.
+1) Notation Used:
+•
+Solid line: the actor takes part in that use case.
+•
+Dashed arrow marked «include»: the base use case always runs the other use
+case as part of itself. The arrow points to the included use case.
+•
+Dashed arrow marked «extend»: the other use case is an optional step or an
+alternative that happens only under a condition. The arrow points from the optional
+step to the base use case.
+•
+Hollow triangle: inheritance. The actor at the triangle is the general actor, and the
+actor at the other end is a special kind of it that can do everything the general actor
+can do and more.
+2) Actors:
+Actor
+Type
+Role in the system
+Student
+Primary (general)
+A registered university student. Registers with the university
+email, logs in, updates the account, browses and searches
+notes, downloads notes as PDF, buys paid notes, rates and
+reviews notes, requests refunds, posts study and capstone
+requests, manages book lending and views notifications.
+Note Provider
+Primary (kind of
+Student)
+A student who uploads notes (free or paid), views earnings and
+requests withdrawals. Also does everything a Student does.
+Administrator
+Primary
+Runs the platform: moderates content and users, configures
+system settings, approves withdrawals, views the ledger and
+reports, verifies backup bKash transaction numbers and
+processes refunds. Moderator work (reviewing reports and
+removing content) is part of this role and is shown under the
+Administrator to keep the diagram simple.
+bKash
+External system
+Takes the main payment on its own secure page and confirms
+the transaction to the system. The platform never sees the bKash
+PIN or OTP.
+Email Service
+External system
+Sends the sign-up verification code and the password recovery
+link to the university email.
+SMS Service
+External system
+Sends the payment confirmation message to the buyer's
+registered mobile number.
+
+Campus Sync – Usage Scenario  |  Page 11
+3) Inheritance Between Actors:
+Note Provider is a kind of Student. It is not a separate person. The same student can be a
+provider when uploading a note and a buyer when purchasing one, and the provider can use
+every Student function without extra lines on the diagram. There is no separate Buyer actor: a
+buyer is simply a Student who has purchased a note, and only such a verified buyer is allowed
+to rate and review that note.
+4) Use Cases by Group:
+4.1) Account Management
+Register with University Email accepts only a university email address. It always includes
+Verify Email Code, where the Email Service sends a 6-digit code, and the account is activated
+only after the code is entered. Log In is used by registered users, and Recover Password is
+an optional extension used only when the password is forgotten, with the Email Service
+sending the recovery link. Update Account lets the student change the mobile number,
+department, semester, skills, interests and password.
+To keep the diagram readable, Log In is drawn once, connected to the Student. The
+Administrator logs in in the same way, using the predefined administrator account.
+4.2) Notes
+Browse & Search Notes lets students search, filter and sort the central library, including by
+rating and the Top Contributors ranking. Download Note as PDF gives the combined PDF of a
+note: a free note is available at once, and a paid note after it is unlocked (section 4.4). Rate &
+Review Note lets a verified buyer give 1 to 5 stars and a comment, which feeds the rating and
+ranking. A Note Provider uses Upload Note to share images of notes and choose free or paid,
+and View Earnings & Withdraw to see the 80% share earned from sales and to request a
+withdrawal to bKash once the balance reaches the minimum set by the administrator.
+4.3) Study Partners, Capstone Teams, Book Lending and Notifications
+Post Study / Capstone Request covers posting a request, responding to it, and accepting or
+rejecting responses. Contact details are revealed to the other person only after acceptance.
+Manage Book Lending covers listing a book, requesting a book, accepting or rejecting a
+request, marking a book as lent or returned, and joining the waiting queue when the requested
+book is already lent. View Notifications shows request decisions, payment results, ready
+PDFs, sales and withdrawal updates.
+4.4) Buying a Paid Note
+Buy Paid Note always includes Select Payment Method, where the buyer chooses how to
+pay. Two use cases extend it, and they are alternatives: the buyer uses only one of them for a
+purchase.
+•
+Pay with bKash (Main): the normal option. bKash takes the payment on its own
+page. It includes Verify Main Payment, where the system asks bKash to confirm the
+payment and checks the status, transaction id and amount before accepting it.
+•
+Submit bKash TrxID (Backup): used only when the bKash payment page cannot be
+used. The buyer sends the money from the bKash app and submits the transaction
+number. It includes Verify Backup TrxID, where the Administrator checks the
+transaction number, amount and sender number; a TrxID can be used only once.
+
+Campus Sync – Usage Scenario  |  Page 12
+They are drawn with «extend» and not «include» because an «include» would make both of
+them mandatory in every purchase. After either payment is verified, Buy Paid Note includes
+Send Confirmation Message (SMS) (no memo, only a message to the phone number) and
+Unlock Note PDF (10-20 Minutes) (the PDF becomes available within 10 to 20 minutes after
+payment). If a payment goes wrong or the PDF is late, the Student uses Request Refund,
+which the Administrator handles in Process Refund Request.
+4.5) Administration and Review
+The Administrator uses Moderate Content & Users (handle reports, remove abusive or
+copyrighted content, suspend accounts), Configure System Settings (revenue split, price
+limits, minimum withdrawal, backup bKash number), Approve Withdrawals, View Ledger &
+Reports (transaction records, daily sales, platform fees and provider earnings), Verify Backup
+TrxID and Process Refund Request.
+5) Include and Extend Relationships:
+Base use case
+Type
+Related use case
+Meaning
+Log In
+extended
+by
+Recover Password
+Only when the user forgot the
+password.
+Register with University
+Email
+includes
+Verify Email Code
+Every registration must be verified
+by a code sent to the university
+email.
+Buy Paid Note
+includes
+Select Payment Method
+Every purchase starts by choosing
+a payment method.
+Select Payment Method
+extended
+by
+Pay with bKash (Main)
+One of the two alternatives: the
+main, normal option.
+Select Payment Method
+extended
+by
+Submit bKash TrxID
+(Backup)
+The other alternative, used only
+when the bKash payment page
+cannot be used.
+Pay with bKash (Main)
+includes
+Verify Main Payment
+The system confirms the status,
+transaction id and amount with
+bKash.
+Submit bKash TrxID
+(Backup)
+includes
+Verify Backup TrxID
+The administrator verifies the
+transaction number, amount and
+sender number.
+Buy Paid Note
+includes
+Send Confirmation
+Message (SMS)
+Sent after the payment is verified.
+Buy Paid Note
+includes
+Unlock Note PDF (10-20
+Minutes)
+The PDF is released within 10 to
+20 minutes after the verified
+payment.

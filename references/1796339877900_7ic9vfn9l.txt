@@ -1,0 +1,218 @@
+East West University
+Class Diagram & Data Flow Diagram
+Semester: FALL - 2026
+Course Title:Information System Analysis
+Course Code:CSE-347
+Project Title: Campus Sync: A Collaborative Academic Platform for University Students
+Student Name
+Student ID
+1. AnNoor Muqtasid Priyom
+2024-3-60-150
+2. Md. Arifur Rahman Razu
+2024-3-60-503
+3. Sadap Salim Raiyan
+2023-3-60-049
+4. Musfekur Rahman
+2024-1-60-131
+Submitted to -
+Md Sabbir Hossain
+Lecturer
+Department of Computer Science & Engineering
+East West University
+Date:
+25-11-2026
+
+CLASS DIAGRAM - IDENTITY & NOTE MARKETPLACE
+Account roles, university verification, notes, images, purchases, payment attempts and buyer reviews.
+UML: hollow triangle = inheritance; filled diamond = composition; line = association; multiplicities are shown at both ends.
+Class Diagram - View 1
+
+CLASS DIAGRAM - COLLABORATION & MODERATION
+Study partner responses, capstone connections, textbook lending, waiting queues, notifications and content moderation.
+Contact details are disclosed only after a request is accepted. Reported notes/reviews are reviewed by Moderators and actions are recorded in the audit log.
+Class Diagram - View 2
+
+CLASS DIAGRAM - PAYMENTS & PLATFORM ADMINISTRATION
+Provider balance, revenue ledger, refunds, withdrawals and administrator-controlled settings.
+1
+0..N
+refund for purchase
+1
+0..N
+submits
+1
+0..N
+sale / fee / reversal rows
+1
+0..1
+provider balance
+1
+0..N
+ledger entries
+1
+0..N
+requests payout
+1
+0..N
+configures
+Purchase
+purchaseId: ID
+amount: Decimal
+status: PurchaseStatus
+Student
+studentId: String
+universityEmail: String
+Administrator
+username: String (predefined)
+SystemSetting
+settingKey: String
+value: String
+updatedAt: DateTime
+RefundRequest
+refundId: ID
+reason: Text
+status: Pending / Approved / Rejected
+requestedAt: DateTime
+reviewedByAdmin: Username (optional)
+ProviderEarnings
+earningsId: ID
+currentBalance: Decimal
+updatedAt: DateTime
+WithdrawalRequest
+withdrawalId: ID
+amount: Decimal
+bKashNumber: String
+status: Requested / Approved / Paid
+approvedByAdmin: Username (optional)
+LedgerEntry
+entryId: ID
+entryType: Share / Fee / Reversal
+amount: Decimal
+createdAt: DateTime
+Administrator reviews refund requests and approves withdrawals; these actions are recorded on the request records.
+Class Diagram - View 3
+
+DATA FLOW DIAGRAM - LEVEL 0 (CONTEXT)
+One process represents the complete Campus Sync platform and its exchanges with external entities.
+STUDENT / NOTE PROVIDER
+Uses academic resources, uploads notes, buys
+notes and collaborates
+ADMINISTRATOR / MODERATOR
+Manages accounts, content, payment checks,
+refunds and settings
+EMAIL SERVICE
+Verification codes and password recovery links
+IMAGE HOSTING
+Stores note images; MySQL stores image URLs
+bKASH GATEWAY
+Main online payment and transaction verification
+SMS SERVICE
+Payment confirmation messages to students
+0.0
+CAMPUS SYNC SYSTEM
+Account management, notes and PDF, collaboration, payments, reviews,
+notifications and administration
+requests and submitted data
+notes, PDFs, statuses and alerts
+admin actions and decisions
+ledger, reports and case results
+send verification / recovery email
+store / retrieve note images
+create / verify payment
+payment confirmation details
+Security: bKash PIN / OTP and card details never enter or remain in the Campus Sync databases.
+Campus Sync | DFD Level 0
+
+DATA FLOW DIAGRAM - LEVEL 1 (PROCESS VIEW)
+Student and administrator actions are decomposed into four main processes. Business data is read from and written to the master database.
+STUDENT / NOTE PROVIDER
+Account, notes, collaboration, purchases, reviews
+and earnings
+ADMINISTRATOR
+Backup TrxID checks, moderation, refunds,
+withdrawals and settings
+1.0
+ACCOUNT & PROFILE
+University sign-up, email verification, login, password recovery and
+profile updates
+2.0
+ACADEMIC SERVICES
+Notes, image links, PDF generation, study partners, capstone teams
+and book lending
+3.0
+MARKETPLACE & TRUST
+Paid-note purchases, bKash payment, reviews, provider earnings and
+notifications
+4.0
+ADMINISTRATION & MODERATION
+User management, backup TrxID verification, refunds, withdrawals,
+settings and reports
+D1  ADMIN DATABASE (MASTER)
+Single source of truth
+All student, moderator and administrator accounts
+Notes, prices, statuses and hosted image URLs
+Study, capstone, book and waiting-queue records
+Purchases, payment IDs, TrxIDs and refund records
+Provider earnings, 80/20 ledger and withdrawals
+Reviews, notifications, reports and audit trail
+System settings and administrative records
+account / profile records
+academic / book records
+purchase / payment / review records
+administration / ledger records
+registration, login, profile and status
+notes, study, capstone and book data / results
+purchases, reviews, earnings and status
+admin actions, case data and results
+backup TrxID / refund / payout decisions
+5.0
+ONE-WAY SYNC
+Copies user-specific records from D1;
+retries failures and rebuilds
+mismatches
+D2  USER DATABASE
+User-facing copy of each student's
+own profile, notes, purchases, reviews,
+earnings, requests and notifications
+committed master records
+one-way user copy
+IMPORTANT DATA RULES
+1. All new or updated records are saved in D1 first. D2 is only a user-facing copy and never writes back to D1.
+2. Failed synchronization is retried. If records differ, the D2 copy is rebuilt from D1. Note image files stay in the image-hosting service; MySQL stores URLs only.
+Campus Sync | DFD Level 1
+
+DIAGRAM EXPLANATION
+1. Class Diagram
+The class diagrams describe the main data objects used by Campus Sync and how they are related. They are
+shown as three connected views so the attributes and relationships remain readable. The repeated reference
+classes are included only to make the related view understandable on its own.
+Account is the common base class. Student, Administrator and Moderator are specialized account types. A student
+may act as a Note Provider when uploading notes; a separate NoteProvider account is not required. A Student may
+also be a buyer, requester, borrower, reviewer or book owner.
+A Note contains one or more NoteImage records. A Purchase connects the buyer and the purchased Note.
+Payment stores the selected main/backup method, transaction reference, amount and verification status. A verified
+purchase may have one Review. Only verified buyers can review a note; a provider cannot review their own note.
+StudyRequest can receive multiple StudyResponse records. CapstoneConnectionRequest stores requester and
+receiver IDs. BookListing may receive lending requests and waiting-queue entries. Notification belongs to the
+student who receives it.
+ProviderEarnings and LedgerEntry record the provider share, platform fee and any reversal. WithdrawalRequest is
+reviewed by the Administrator. RefundRequest is linked to the purchase and processed by the Administrator.
+ContentReport is reviewed by a Moderator, and moderation actions are preserved in ModerationAuditLog. Provider
+earnings and 80/20 ledger entries are connected to each provider; administrators manage refunds, withdrawals and
+system settings.
+2. Data Flow Diagram
+Level 0 (Context) treats Campus Sync as one complete process and shows the information exchanged with
+students, administrators and external services. Level 1 expands the system into account, notes/PDF,
+collaboration/book lending, payment, reviews/notifications and administration processes.
+The Admin Database is the master database and the single source of truth. System changes are committed there
+first. Process 5.0 copies user-specific records from the Admin Database to the User Database; it never copies data
+in the opposite direction. Failed copies are retried, and inconsistent user copies are rebuilt from the master.
+Note images are stored by the external image-hosting service; MySQL stores only their URLs. For main payments,
+bKash confirms the transaction ID, amount and status. For backup payments, the Administrator verifies the TrxID,
+sender number and amount. The system stores no bKash PIN, OTP or card details.
+Modeling basis
+These diagrams follow the detailed Usage Scenario. The Project Proposal mentions a different stack and payment
+option in some sections (Supabase / SSLCommerz), while the Usage Scenario specifies MySQL with Admin and User
+databases and a bKash main / manual TrxID backup flow. The diagrams therefore follow the Usage Scenario for
+consistency.
+Campus Sync | Class Diagram & DFD

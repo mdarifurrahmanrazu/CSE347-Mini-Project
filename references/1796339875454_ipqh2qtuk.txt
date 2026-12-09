@@ -1,0 +1,462 @@
+East West University
+Project Proposal
+Semester: FALL - 2026
+Course Title: Information System Analysis    Course Code: CSE-347
+Project Title: Campus Sync: A Collaborative Academic Platform for University Students
+Group Members:
+Student Name
+Student ID
+1. AnNoor Muqtasid Priyom
+2024-3-60-150
+2. 
+3. 
+4. 
+Submitted to —
+Md Sabbir Hossain
+Lecturer
+Department of Computer Science & Engineering
+East West University
+Date of Submission: 9/30/2026
+
+1. Objective of the Project
+Campus Sync is a centralized, web-based academic collaboration platform designed for university 
+students. At present, students share class notes, look for study partners, form capstone teams, and lend or 
+borrow books through scattered social media groups, messaging apps, and word of mouth. This makes 
+useful academic resources hard to find, easy to lose, and difficult to trust. The main goal of this project is to 
+bring these activities together under one organized, secure, and easy-to-use digital platform that is 
+available only to registered students.
+The specific objectives of the proposed system are:
+• Centralized note sharing — allow students to upload class notes as multiple images tagged with a 
+course code and topic, and to browse, search, and filter shared notes in one place.
+• Instant PDF download — let students combine all images of a note into a single, well-formatted PDF 
+that can be saved and printed for offline study.
+• Study partner matching — enable students to post a study request (course, topic, semester, 
+department) and to connect with peers, with the poster able to accept or reject each request.
+• Capstone group building — help students find teammates for capstone or project courses by 
+department, skills, and project interest instead of last-minute, informal grouping.
+• Book lending — let students list textbooks they can lend and request books they need, reducing cost 
+and making better use of books that are already on campus.
+• Paid notes & digital payment — let students sell and buy notes at a small price (around 100 BDT) 
+through online payment with SSLCommerz (bKash, Nagad, Rocket, cards) or bKash directly, with 
+80% of every sale credited to the note provider and the remaining 20% kept as a platform fee.
+• Reviews, ratings & ranking — let buyers rate each purchased note and its provider from 1 to 5 stars, 
+and use these ratings to rank providers and notes so that quality contributors are easy to find and 
+are rewarded.
+• Real-time notifications — notify students inside the platform when they receive a new connection 
+request or when a request they sent is accepted or rejected.
+• Secure, verified access — require every user to sign up with a name, department, and email, and 
+protect all data with authentication and row-level access rules so that users can change only their 
+own content.
+• Reduced effort and confusion — replace scattered posts and repeated messages with searchable, 
+structured records.
+In short, the system aims to make academic collaboration among students easier, safer, and better 
+organized.
+2. Rationale of the Project
+University students depend heavily on each other for notes, discussion, teamwork, and learning materials. 
+However, this peer support is currently organized through informal and unstructured channels, which 
+leads to several recurring problems:
+• Scattered notes — class notes are shared as photos in chat groups and social media posts, where 
+they quickly get buried, are hard to search by course or topic, and are often lost after a semester.
+• Difficulty finding study partners — students usually find study partners only within their own circle 
+of friends, so those who are new, shy, or from a different section have limited options.
+
+• Unstructured capstone team formation — teams are often formed at the last minute based on 
+personal familiarity rather than complementary skills or shared interests, which can affect project 
+quality.
+• Unused and costly books — textbooks are expensive, yet many books sit unused after a course 
+ends, and there is no simple way for juniors to find and borrow them from seniors.
+• No quality signal — a student cannot tell whether shared notes are accurate, complete, or readable 
+before using them, and there is no way to recognize the students who consistently share good 
+notes.
+• No reward for good contributors — preparing clear and complete notes takes time and effort, yet 
+providers receive nothing in return, so the best notes often stay private.
+• No reliable notifications or records — requests sent through messages are easily missed, and there 
+is no clear status (pending, accepted, or rejected) for them.
+• Privacy concerns — sharing personal phone numbers openly in public groups exposes students to 
+unwanted contact.
+These problems waste students’ time and reduce the value of the knowledge that already exists on 
+campus. The proposed Campus Sync system addresses each of these gaps by offering structured, 
+searchable, and authenticated services on a single platform. It improves access to learning resources, 
+encourages collaboration across batches, rewards quality contributors through ratings and earnings, and 
+makes contact details visible only after a request is accepted. The project also aligns with the broader 
+national vision of “Digital Bangladesh” by replacing informal, manual practices with an organized, 
+technology-based solution.
+3. Stakeholders
+The key stakeholders of the Campus Sync system and their roles are described below:
+Stakeholder
+Role / Interest
+Students
+Primary users; upload and browse notes, download notes as PDF, post and 
+respond to study-partner requests, find capstone teammates, lend and 
+borrow books, buy notes online, rate note providers, and receive 
+notifications.
+Note Providers (Student 
+Sellers)
+Upload notes and choose whether they are free or paid, earn 80% of every 
+sale, build a reputation through ratings and reviews, and request 
+withdrawals of their balance.
+Course Instructors / Faculty
+Guide students to use shared resources, advise capstone groups, and 
+provide feedback on the quality and relevance of shared academic 
+content.
+Department / University 
+Authority
+Approve the use of the platform, define policies on content and privacy, 
+and benefit from improved student collaboration and engagement.
+System Administrator / 
+Moderators
+Manage user accounts, review reported or inappropriate content, and 
+keep the platform clean and trustworthy; verify payments, handle refund 
+and withdrawal requests, and remove abusive reviews.
+Library / Student Support 
+Staff
+Provide input on book lending practices and may promote the platform 
+among students.
+
+Stakeholder
+Role / Interest
+System Developers / 
+Maintenance Team
+Design, develop, deploy, and maintain the platform, fix issues, and provide 
+technical support.
+Third-party Service 
+Providers
+Supabase (authentication and database), Cloudinary (image hosting), and 
+the hosting provider, which supply the underlying services securely.
+Payment Service Providers 
+(SSLCommerz, bKash)
+Payment gateways that process online note payments on their own secure 
+checkout pages and confirm each transaction to the platform.
+4. Requirement Collection from Stakeholders
+To make sure the system meets real needs, requirements will be gathered from stakeholders using several 
+complementary methods:
+• Interviews — structured interviews with faculty members, capstone supervisors, and department 
+representatives to understand academic needs, policies, and constraints.
+• Questionnaires & surveys — online surveys distributed to students to learn how they currently 
+share notes, find study partners and teammates, and borrow books, how much they would be 
+willing to pay for quality notes, and which features they want most.
+• Observation — observing how students currently exchange notes and form groups in chat groups 
+and on campus, to identify bottlenecks and repeated manual steps.
+• Document analysis — reviewing course lists, department and semester structures, and capstone 
+group guidelines to design correct data fields such as course codes, departments, and semesters.
+• Review of the existing system — studying the earlier version of Campus Sync used by senior 
+students, including its features, database structure, and user feedback, to reuse what works and 
+improve what does not.
+• Payment & pricing study — studying the SSLCommerz and bKash developer documentation and 
+sandboxes to understand the payment flow, and asking students and faculty about fair note prices, 
+the platform fee, and trust in online payments.
+• Brainstorming sessions — group discussions among team members and selected students to refine 
+ideas and prioritize features.
+Using more than one method helps cross-check the collected information and reduces the risk of missing 
+important requirements. Since the project team members are themselves university students, direct 
+access to the main stakeholders makes accurate requirement collection realistic and reliable.
+5. Feasibility Analysis
+The feasibility of Campus Sync has been analyzed across technical, economic, operational, schedule, and 
+legal dimensions.
+5.1 Technical Feasibility
+The system can be built with modern, widely used web technologies, and a working foundation already 
+exists from the earlier version of the project.
+• Frontend: Next.js (App Router) with TypeScript and Tailwind CSS for a fast, responsive interface.
+• Backend: Next.js Server Actions for server-side logic, with the user identity verified on every action.
+
+• Database & Authentication: Supabase (PostgreSQL) with email/password authentication and Row 
+Level Security (RLS) policies.
+• Media Storage: Cloudinary for storing uploaded note images.
+• PDF Generation: jsPDF to combine note images into a single downloadable PDF.
+• Payments: SSLCommerz payment gateway (bKash, Nagad, Rocket, cards) as the main option and 
+bKash Payment Gateway as a second option, both called from secure server actions and tested for 
+free in their sandboxes.
+• Reviews & Ranking: PostgreSQL tables and views in Supabase that store ratings and calculate the 
+weighted ranking score.
+• Hosting: a cloud platform with automatic HTTPS (e.g., Vercel) connected to the GitHub repository.
+Verdict: Technically feasible using mature, well-documented technologies and the team’s existing skill 
+set.
+5.2 Economic Feasibility
+This is an academic mini-project, so the actual development cost to the team is effectively zero (self-
+developed using free and open-source tools and free service tiers). However, if the system were deployed 
+professionally for the whole university, the estimated cost would be as follows:
+Item
+Estimated Cost (BDT)
+Domain name (per year)
+1,000 – 2,500
+System development
+0 (self-developed for academic purpose)
+Web hosting (frontend)
+0 on free tier; paid plan only if traffic grows
+Database, authentication & image storage
+0 on free tiers; paid plans only if usage exceeds free limits
+Payment gateway (SSLCommerz / bKash)
+0 for sandbox testing; live merchant charges are per 
+transaction, set by the provider, and covered by the 
+platform fee
+SSL certificate
+0 (included with hosting)
+Maintenance & updates (per year)
+0 – 10,000
+Verdict: Economically feasible; very low cost for academic use and a modest, scalable cost if deployed 
+by the university. Gateway charges and running costs can be met from the 20% platform fee on paid 
+notes.
+5.3 Operational Feasibility
+The system fits naturally into the way students already study and collaborate, and it can run with very little 
+manpower.
+• Students already use smartphones and the internet daily, so adoption is easy and no special training 
+is needed.
+• The interface is simple: sign up, upload or browse, and connect, with a notification bell for updates.
+• Access is limited to logged-in users, and contact details are shared only after a request is accepted, 
+which keeps interaction safe.
+• Payment is completed on a familiar secure checkout page (bKash, Nagad, Rocket, or card), and 
+providers track their sales and balance on a simple seller dashboard.
+
+• Ratings are collected with one click after a purchase, so reviews add almost no extra effort for 
+students.
+• A small group of moderators can manage accounts and content without dedicated staff.
+Verdict: Operationally feasible; intuitive for students and compatible with current study habits.
+5.4 Schedule Feasibility
+The project is planned to be completed within an academic semester (approximately 10–12 weeks). A 
+high-level timeline is given below:
+Phase
+Approximate Duration
+Requirement collection & proposal
+Weeks 1–2
+System analysis & design (DFD, ERD, use cases)
+Weeks 3–5
+Development / prototype implementation
+Weeks 6–9
+Testing & refinement
+Week 10
+Documentation & final presentation
+Weeks 11–12
+Verdict: Schedule feasible; because an earlier version already provides a working base, the scope, 
+including the review and payment modules, fits comfortably within one semester. The payment flow is 
+built and tested in the free payment sandboxes during the development phase, with buffer time for 
+testing.
+5.5 Legal Feasibility (Additional)
+As the system handles student information and user-uploaded content, it will follow basic data-protection 
+and responsible-use practices. Passwords are managed by a trusted authentication service, database 
+access is restricted through Row Level Security, and personal contact details are shared only with the 
+consent of the student. Users will be asked to upload only their own notes or material they have the right 
+to share, and inappropriate or copyrighted content can be reported and removed. Payments are 
+processed only on the payment provider’s own secure checkout page (SSLCommerz or bKash), so the 
+platform never sees or stores a student’s wallet PIN, OTP, or card details and keeps only the transaction ID, 
+amount, and status. Accepting live payments requires merchant approval from the provider, and a clear 
+refund and dispute policy will be published. The system will operate within the university’s internal 
+policies.
+Verdict: Legally feasible; data is handled through secure channels and user content is governed by clear 
+usage rules.
+
+6. Tools and Technology
+The tools, technologies, and platforms planned for the development of Campus Sync are listed below:
+Category
+Tools / Technologies
+Frontend
+Next.js (App Router), React, TypeScript, Tailwind CSS
+Backend
+Next.js Server Actions (Node.js runtime)
+Database & Authentication
+Supabase (PostgreSQL, email/password auth, Row Level Security)
+Image Hosting
+Cloudinary
+PDF Generation
+jsPDF
+Payment Integration
+SSLCommerz API (main) and bKash Payment Gateway (second option); 
+both sandboxes are free for testing
+Reviews & Ranking
+Supabase PostgreSQL tables and views with a weighted rating formula
+Design & Modeling
+draw.io (DFD, ER diagram, use case diagrams), Figma (UI design)
+Version Control
+Git & GitHub
+Hosting & Server
+Cloud hosting (e.g., Vercel free plan) with HTTPS
+Local Testing
+ngrok free tunnel for payment callbacks while running on a laptop
+Notifications
+In-app notification bell (periodic polling), with optional email alerts
+Development Tools
+Visual Studio Code, Node.js & npm, ESLint etc.
+These technologies are reliable, well-supported, and suitable for building a secure and scalable academic 
+collaboration platform within the project timeline.
+
+7. Review System and Payment System
+This section describes the review and ranking system, which builds trust in note quality, and the payment 
+system, which lets students buy and sell notes online. It also gives a step-by-step plan and a free tech stack 
+for building a working demo.
+7.1 Review and Ranking System
+After buying a note, a student can rate it and its provider from 1 to 5 stars. These ratings build a public 
+reputation for every provider and drive a ranking of contributors, so students can quickly find reliable 
+notes and good providers are recognized for their work.
+Rule
+Description
+Who can review
+Only students who have purchased the note (verified buyers). Providers 
+cannot review their own notes.
+Rating
+A 1–5 star score with an optional short comment; one review per purchase, 
+which the buyer can edit later.
+Where it appears
+On the note card, the note detail page, and the provider’s profile as an 
+average rating with the number of reviews.
+Ranking
+Providers are ranked on a “Top Contributors” list using a weighted score, and 
+notes can be sorted by rating.
+Moderation
+Moderators can remove abusive or fake reviews, and students can flag a 
+review for checking.
+A plain average is not used for ranking, because a provider with a single 5-star review should not outrank 
+one with many reviews averaging 4.8. Instead, the ranking uses a weighted score:
+Score = ( v ÷ (v + m) ) × R  +  ( m ÷ (v + m) ) × C
+• R is the provider’s average star rating and v is the number of reviews received.
+• m is the minimum number of reviews needed for full weight (for example, 5), and C is the average 
+rating of all providers on the platform.
+As a provider collects more reviews, the score moves from the platform average toward their own 
+average, so the ranking rewards both quality and consistency.
+7.2 Payment System
+Providers can mark each note as free or paid. Free notes work exactly as before. A paid note has a default 
+price of about 100 BDT (the administrator sets the allowed minimum and maximum), and its full images 
+and PDF download are unlocked only after a successful payment. Payments are handled by SSLCommerz, 
+which lets a student pay with bKash, Nagad, Rocket, Upay, a card, or net banking from one checkout page. 
+bKash’s own payment gateway is kept as a second option.
+
+Revenue split (example for one 100 BDT note):
+Item
+Amount (BDT)
+Price paid by the buyer
+100 (100%)
+Credited to the note provider
+80 (80%)
+Platform fee (covers gateway charges, hosting, and 
+maintenance)
+20 (20%)
+The 80/20 percentages are stored as settings, so they can be changed without changing the code, and the 
+provider sees the exact split before publishing a paid note.
+Payment flow using SSLCommerz:
+1. Start — the student opens a paid note and clicks “Buy Note”; the price is shown clearly before 
+anything is charged.
+2. Create order — a server action reads the note’s price from the database and creates a pending 
+purchase with a unique transaction ID (tran_id); a price sent from the browser is never trusted.
+3. Start session — the server calls the SSLCommerz session API with the amount, tran_id, buyer 
+details, and the success, fail, cancel, and IPN URLs; SSLCommerz replies with a GatewayPageURL.
+4. Pay — the student is redirected to that page and pays with bKash, Nagad, Rocket, a card, or net 
+banking.
+5. Validate — SSLCommerz sends the student back to the success URL and also sends a server-to-
+server IPN message; the server then calls the Order Validation API with the val_id and checks that 
+the status is VALID and that the transaction ID, amount, and currency match its own record.
+6. Success — the purchase is marked paid, the note is unlocked for that student, 80 BDT is credited to 
+the provider’s balance, 20 BDT is recorded as the platform fee, and the provider gets a notification. 
+The student can then rate the note.
+7. Failure or cancel — nothing is unlocked and no money is credited; the student can try again.
+Second option: bKash direct. The same flow can run through bKash’s Tokenized Checkout (Grant Token, 
+Create Payment, Execute Payment, Query Payment). Both providers sit behind one payment module, so 
+the provider is chosen by a setting and the rest of the application does not change.
+
+Free option for developers: both providers offer sandboxes, so the whole payment flow can be built and 
+demonstrated without real money. The options considered are:
+Option
+Cost and remarks
+SSLCommerz Sandbox (main, 
+for development)
+Free test environment. A test store is requested through SSLCommerz’s 
+developer registration page, sandbox payments are test transactions 
+with no real money, and SSLCommerz publishes test cards and mobile-
+banking OTPs for demos.
+bKash Sandbox (second option)
+Free. bKash publishes sandbox credentials and test wallets in its 
+developer documentation, so its flow can also be demonstrated 
+without real money.
+Live payments (either provider)
+Needs merchant onboarding and approval by the provider, with per-
+transaction charges set by the provider. The same code moves from 
+sandbox to live by changing the credentials and the base URL.
+Manual bKash Send Money 
+(backup only)
+Free and needs no approval: the student sends money to the 
+platform’s bKash number and enters the transaction ID, and an admin 
+checks it by hand. It is slow and error-prone, so it is used only as a 
+backup.
+Provider earnings and payouts:
+• Earnings — each successful sale adds the provider’s 80% share to a balance shown on a seller 
+dashboard.
+• Withdrawal — providers request a withdrawal to their own bKash number once the balance reaches 
+a minimum amount set by the administrator.
+• Payout — in the prototype the administrator reviews each request and sends the money through 
+bKash; with an approved merchant account this step can be automated later.
+Security and data handling:
+• The price and the 80/20 split are calculated on the server and never trusted from the browser.
+• A note is unlocked only after the provider’s validation (the SSLCommerz Order Validation API, or 
+bKash Execute and Query Payment) confirms success and the transaction ID, amount, and currency 
+match the platform’s record.
+• A unique transaction ID makes sure the same payment, or a repeated IPN message, is never credited 
+twice.
+• Store IDs, passwords, and API keys are kept in server-side environment variables, and Row Level 
+Security lets each user see only their own purchases and earnings.
+
+Database tables:
+Table
+Purpose
+notes
+Existing notes table with is_paid and price fields, so each note can be free 
+or paid.
+purchases
+Records which student bought which note, with the amount and status 
+(pending, paid, failed).
+payments
+Stores the provider used (SSLCommerz or bKash), transaction ID, validation 
+ID, amount, and verification status for each purchase.
+reviews
+Stores the star rating and comment for each verified purchase.
+provider_earnings
+Ledger of the provider’s 80% share, the 20% platform fee, and the current 
+balance.
+withdrawals
+Tracks withdrawal requests and their status (requested, approved, paid).
+7.3 Implementation Plan
+The goal is a working demo that costs nothing to build. Every tool below has a free plan or a free sandbox, 
+and the free plans have usage limits that are more than enough for a course demonstration.
+Purpose
+Free tool
+Application
+Next.js (App Router), TypeScript, and Tailwind CSS, all open source.
+Database & login
+Supabase free plan (PostgreSQL, authentication, Row Level Security).
+Image storage
+Cloudinary free plan.
+Payments (main)
+SSLCommerz sandbox, called with plain HTTPS requests from Next.js server 
+code or with an SSLCommerz Node.js package such as sslcommerz-lts.
+Payments (second option)
+bKash sandbox (Tokenized Checkout API).
+Hosting
+Vercel free plan, which gives a public HTTPS address that the payment 
+providers can call back.
+Local testing
+A free tunnel such as ngrok, so the sandbox can reach the callback and IPN 
+URLs while the app runs on a laptop.
+Code & design
+Git & GitHub, Visual Studio Code, draw.io, and the Figma free plan.
+Implementation steps:
+1. Get test accounts — request an SSLCommerz sandbox store through its developer registration page, 
+and get the bKash sandbox credentials from its developer portal if the second option is built.
+2. Keep secrets safe — save the store ID, store password, and API keys in the server-only environment 
+file (.env.local) and in the Vercel settings, never in the code or in browser-visible variables.
+3. Add database tables — run a migration SQL file in Supabase for the tables above, with Row Level 
+Security policies.
+
+4. Build one payment module — create a payment folder with two functions, startPayment and 
+verifyPayment, and an SSLCommerz file behind them; a bKash file can be added later if time allows.
+5. Add the Buy button — a server action creates the pending purchase, calls startPayment, and 
+redirects the student to the GatewayPageURL.
+6. Add callback routes — create Next.js route handlers for success, fail, cancel, and IPN; the success 
+and IPN handlers call verifyPayment before changing anything.
+7. Credit once — after a validated success, mark the purchase paid, unlock the note, and write the 
+80/20 ledger rows in one database transaction; the unique tran_id makes repeated IPN messages 
+harmless.
+8. Add reviews and ranking — build the review form for purchased notes, the reviews table, and a 
+Supabase view that calculates the weighted score.
+9. Add dashboards — build the seller balance and withdrawal request page, and an admin page to 
+approve payouts.
+10. Test and demo — run the success, fail, cancel, and repeated-IPN cases in the sandbox, then deploy 
+to Vercel and set the public callback URLs.
+Verdict: Technically and economically feasible; both modules reuse the existing Next.js and Supabase 
+setup, and the whole payment flow can be built, tested, and demonstrated for free in the SSLCommerz 
+and bKash sandboxes.
