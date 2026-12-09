@@ -1,0 +1,11 @@
+node_modules
+client/node_modules
+server/node_modules
+client/dist
+design-assets
+artifacts
+references
+.agon-env
+.env
+__pycache__
+*.log
