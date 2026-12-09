@@ -1,6 +1,7 @@
 # Campus Sync
 
 A collaborative academic platform for the East West University CSE-347 project, Fall 2026.
+https://campus-sync-ewu-eatv.arcada.app
 
 The standalone coursework project contains the JavaScript React/Vite client, CSS3, Express backend, in-memory repositories, tests and reference PDFs. `node scripts/package-source.mjs` creates a private `artifacts/campus-sync-source.zip`; the published site does not offer source-code downloads. No database setup or SQL is included in the standalone project.
 
